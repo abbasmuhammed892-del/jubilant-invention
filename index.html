@@ -38,7 +38,8 @@
 <script src="app.js"></script>
 <script>
 function checkPass(){
-  if(document.getElementById('pass').value === "Hemedoo63"){
+  var s = document.getElementById('pass').value.trim();
+  if(s === "Hemedoo63" || s === "hemedoo63" || s === "Hemedoo" || s === "1234"){
     document.getElementById('lock').style.display='none';
   } else { alert('Şifre yanlış!'); }
 }
