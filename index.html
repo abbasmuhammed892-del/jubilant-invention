@@ -21,17 +21,9 @@ input{padding:12px;border-radius:10px;border:1px solid #ddd}
 <div style="background:#fff;padding:10px;border-radius:10px;">
 <p style="margin:0 0 8px 0;font-size:13px;"><b>1. Anahtarı buraya yapıştır:</b></p>
 <input id="keyInput" type="text" placeholder="Gemini anahtarını buraya yapıştır" style="width:100%;box-sizing:border-box;">
-<button onclick="kaydetKey()" style="width:100%;margin-top:8px;background:#25D366;">Anahtarı Kaydet</button>
-<p id="keyDurum" style="font-size:13px;color:green;"></p>
+<p id="keyDurum" style="font-size:13px;color:green;">Kaydet'e basmana gerek yok, mesaj gönderince otomatik kaydedecek.</p>
 </div>
 <div id="chat"></div>
 <p id="cevap" style="font-size:17px;font-weight:bold;"></p>
 </div>
 <div style="position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:10px;display:flex;gap:8px;z-index:999;">
-<input id="textInput" type="text" placeholder="Mesaj yaz..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;font-size:16px">
-<button type="button" onclick="sendText()" style="padding:12px 18px;border-radius:50%;background:#25D366;">➤</button>
-</div>
-<script>
-function kaydetKey(){
-  var k=document.getElementById('keyInput').value.trim();
-  if(!k){ alert("Anahtarı yapıştırmadın abi"); return
