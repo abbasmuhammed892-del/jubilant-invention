@@ -5,24 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hemedoo Asistan</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#075E54">
 </head>
 <body>
-<div class="container" style="padding-bottom:90px">
+<div class="container" style="padding-bottom:110px">
 <h1>💚 Hemedoo Asistan</h1>
+<div id="chat"></div>
 <p id="soru">Sorunu söyle veya yaz...</p>
 <p id="cevap" style="font-size:18px;font-weight:bold"></p>
 <div id="gorselSonuc"></div>
 <div class="buttons">
-<button onclick="baslaDinleme()">🎤 Konuş</button>
-<button onclick="document.getElementById('fotoInput').click()">📷 Fotoğraf</button>
-<button onclick="pdfOlustur()">📄 PDF Yap</button>
+<button id="btnMic">🎤 Konuş</button>
+<button id="btnFoto">📷 Fotoğraf</button>
+<button id="btnPdf">📄 PDF Yap</button>
 </div>
 <input type="file" id="fotoInput" accept="image/*" hidden>
 <img id="fotoOnizleme" style="max-width:100%;display:none;border-radius:10px;margin-top:10px">
 <p id="fotoYazi"></p>
 </div>
-<div style="position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:10px;display:flex;gap:8px;z-index:100;">
+<div style="position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:10px;display:flex;gap:8px;z-index:999;">
 <input id="textInput" type="text" placeholder="Mesaj yaz..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;font-size:16px">
-<button onclick="sendText()" style="padding:12px 18px;border:none;border-radius:50%;background:#25D366;color:white;font-size:18px;">➤</button
+<button id="btnSend" style="padding:12px 18px;border:none;border-radius:50%;background:#25D366;color:white;font-size:18px;">➤</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
