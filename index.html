@@ -12,9 +12,9 @@ var t=document.getElementById('textInput').value.trim();
 if(!t){alert("Abi mesaj yaz");return}
 document.getElementById('cevap').innerText="Düşünüyorum abi...";
 try{
-const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(t));
-const d=await r.text();
-document.getElementById('cevap').innerText=d;
+const r=await fetch("https://ai.hackclub.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen/qwen3-32b",messages:[{role:"user",content:t}]})});
+const d=await r.json();
+document.getElementById('cevap').innerText=d.choices[0].message.content;
 }catch(e){document.getElementById('cevap').innerText="İnternet hatası abi."}
 }
 </script></body></html>
