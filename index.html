@@ -1,26 +1,48 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hemedoo</title>
-<style>body{font-family:Arial;background:#ece5dd;padding:15px;margin:0}h1{text-align:center;color:#075E54}#chat{display:flex;flex-direction:column;gap:10px;margin-bottom:80px}.ben{background:#dcf8c6;align-self:flex-end;padding:12px 15px;border-radius:15px 15px 0 15px;max-width:85%;font-size:17px}.hemedoo{background:#fff;align-self:flex-start;padding:12px 15px;border-radius:15px 15px 15px 0;max-width:85%;font-size:17px;white-space:pre-wrap}.alt{position:fixed;bottom:0;left:0;right:0;background:#f0f0f0;padding:10px;display:flex;gap:8px}input{flex:1;padding:14px;font-size:18px;border:none;border-radius:25px}button{padding:14px 20px;background:#25D366;color:#fff;font-size:18px;border:none;border-radius:50%}</style>
-</head><body>
+<style>
+body{margin:0;font-family:Arial;background:#ece5dd}
+.kutu{max-width:700px;margin:auto;padding:15px}
+h1{text-align:center;color:#075E54}
+#chat{display:flex;flex-direction:column;gap:10px}
+.ben{background:#dcf8c6;align-self:flex-end;padding:12px;border-radius:15px;max-width:85%}
+.o{background:#fff;align-self:flex-start;padding:12px;border-radius:15px;max-width:85%;white-space:pre-wrap}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:#25D366;color:#fff;font-size:17px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="kutu">
 <h1>💚 Hemedoo</h1>
-<div id="chat"><div class="hemedoo">Selam abi 👋 Ben Hemedoo'yum. Ne lazım abi, söyle yapayım.</div></div>
-<div class="alt"><input id="textInput" placeholder="Mesaj yaz..."><button onclick="sendText()">➤</button></div>
+<input id="keyInput" placeholder="Gemini anahtarını buraya yapıştır">
+<div id="chat"><div class="o">Selam abi 👋 Ben Hemedoo'yum. Artık akıllıyım, ne sorarsan cevap veririm abi.</div></div>
+<br>
+<input id="textInput" placeholder="Buraya yaz abi...">
+<button onclick="sendText()">➤ GÖNDER</button>
+</div>
 <script>
 async function sendText(){
-var inp=document.getElementById('textInput');
-var t=inp.value.trim(); if(!t) return;
-var chat=document.getElementById('chat');
-chat.innerHTML+='<div class="ben">'+t+'</div>'; inp.value='';
-var loading=document.createElement('div'); loading.className='hemedoo'; loading.innerText='Hemedoo yazıyor...'; chat.appendChild(loading);
-window.scrollTo(0,document.body.scrollHeight);
-try{
-var prompt="Sen Hemedoo'sun, samimi, esprili, abi diye hitap eden bir yapay zekasın. Kullanıcıya abi diye hitap et, kısa ve eğlenceli cevap ver. Kullanıcı sorusu: "+t;
-const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
-const d=await r.text();
-loading.innerText=d;
-}catch(e){loading.innerText="HATA: "+e.message}
-window.scrollTo(0,document.body.scrollHeight);
+  var k=document.getElementById('keyInput').value.trim().replace(/[^A-Za-z0-9\-_]/g,'');
+  if(k) localStorage.setItem('gem_key',k);
+  var key=localStorage.getItem('gem_key');
+  if(!key){alert('Abi önce anahtarı yapıştır');return;}
+  var inp=document.getElementById('textInput');
+  var t=inp.value.trim(); if(!t) return;
+  var chat=document.getElementById('chat');
+  chat.innerHTML+='<div class="ben">'+t+'</div>'; inp.value='';
+  var load=document.createElement('div'); load.className='o'; load.innerText='Hemedoo yazıyor...'; chat.appendChild(load);
+  try{
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Sen Hemedoo'sun, samimi abi diye hitap et, kısa Türkçe cevap ver. Soru: "+t}]}]})});
+    const d=await r.json();
+    if(d.error){load.innerText='Hata abi: '+d.error.message;return;}
+    load.innerText=d.candidates[0].content.parts[0].text;
+  }catch(e){load.innerText='İnternet hatası abi: '+e.message;}
 }
 document.getElementById('textInput').addEventListener('keydown',function(e){if(e.key==='Enter') sendText();});
-</script></body></html>
+</script>
+</body>
+</html>
