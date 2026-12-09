@@ -34,39 +34,4 @@ input{padding:12px;border-radius:10px;border:1px solid #ddd}
 <script>
 function kaydetKey(){
   var k=document.getElementById('keyInput').value.trim();
-  if(!k){ alert("Anahtarı yapıştırmadın abi"); return; }
-  localStorage.setItem('gemini_key', k);
-  document.getElementById('keyDurum').innerText="✔️ Anahtar kaydedildi abi, artık yazabilirsin.";
-  document.getElementById('keyInput').value='';
-}
-function balon(t, ben){
-  var d=document.createElement('div'); d.textContent=t; d.className= ben ? 'ben' : 'o';
-  document.getElementById('chat').appendChild(d);
-  window.scrollTo(0, document.body.scrollHeight);
-}
-async function cevapYazili(soru){
-  var KEY=localStorage.getItem('gemini_key');
-  if(!KEY){ document.getElementById('cevap').innerText="Abi önce yukarıya anahtarı yapıştırıp Kaydet'e bas."; return; }
-  document.getElementById('cevap').innerText="Düşünüyorum abi...";
-  try{
-    const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Samimi abi diye hitap eden, kısa Türkçe konuş. Soru: "+soru}]}]})});
-    const data=await res.json();
-    if(data.error){ document.getElementById('cevap').innerText="Hata: "+data.error.message; balon("Hata: "+data.error.message,false); return; }
-    const cevap=data.candidates[0].content.parts[0].text;
-    document.getElementById('cevap').innerText=cevap;
-    balon(cevap,false);
-  }catch(e){ document.getElementById('cevap').innerText="İnternet hatası abi: "+e.message; }
-}
-function sendText(){
-  var i=document.getElementById('textInput');
-  var t=i.value.trim();
-  if(!t) return;
-  balon(t,true);
-  i.value='';
-  cevapYazili(t);
-}
-document.getElementById('textInput').addEventListener('keydown', function(e){ if(e.key==='Enter') sendText(); });
-if(localStorage.getItem('gemini_key')){ document.getElementById('keyDurum').innerText="✔️ Anahtar zaten kayıtlı, üstüne yenisini yazıp Kaydet'e basabilirsin."; }
-</script>
-</body>
-</html>
+  if(!k){ alert("Anahtarı yapıştırmadın abi"); return
