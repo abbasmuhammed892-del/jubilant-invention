@@ -29,7 +29,8 @@ d.textContent=t;
 d.style.cssText="background:#dcf8c6;padding:10px 14px;border-radius:15px;margin:8px;margin-left:auto;max-width:80%;width:fit-content;";
 document.body.appendChild(d);
 i.value='';
-if(window.sendMessage) window.sendMessage(t);
+document.getElementById('soru').innerText = 'Sen: ' + t;
+cevapVer(t);
 }
 </script>
 </body>
