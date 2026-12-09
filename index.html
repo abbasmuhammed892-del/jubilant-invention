@@ -6,29 +6,38 @@
 <title>Hemedoo Asistan</title>
 <style>
 body{margin:0;font-family:Arial;background:#ece5dd}
-.container{max-width:700px;margin:auto;padding:15px;padding-bottom:110px}
+.container{max-width:700px;margin:auto;padding:15px;padding-bottom:120px}
 h1{text-align:center;color:#075E54}
-#chat div{padding:10px 14px;border-radius:15px;margin:8px;max-width:80%;width:fit-content}
+#chat div{padding:10px 14px;border-radius:15px;margin:8px;max-width:85%;width:fit-content;word-break:break-word}
 .ben{background:#dcf8c6;margin-left:auto}
 .o{background:#fff}
 button{padding:12px;border:none;border-radius:10px;background:#075E54;color:#fff;font-size:15px}
+input{padding:12px;border-radius:10px;border:1px solid #ddd}
 </style>
 </head>
 <body>
 <div class="container">
 <h1>💚 Hemedoo Asistan</h1>
+<div style="background:#fff;padding:10px;border-radius:10px;">
+<p style="margin:0 0 8px 0;font-size:13px;"><b>1. Anahtarı buraya yapıştır:</b></p>
+<input id="keyInput" type="text" placeholder="Gemini anahtarını buraya yapıştır" style="width:100%;box-sizing:border-box;">
+<button onclick="kaydetKey()" style="width:100%;margin-top:8px;background:#25D366;">Anahtarı Kaydet</button>
+<p id="keyDurum" style="font-size:13px;color:green;"></p>
+</div>
 <div id="chat"></div>
-<p id="cevap" style="font-size:18px;font-weight:bold"></p>
+<p id="cevap" style="font-size:17px;font-weight:bold;"></p>
 </div>
 <div style="position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:10px;display:flex;gap:8px;z-index:999;">
 <input id="textInput" type="text" placeholder="Mesaj yaz..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;font-size:16px">
 <button type="button" onclick="sendText()" style="padding:12px 18px;border-radius:50%;background:#25D366;">➤</button>
 </div>
 <script>
-function getKey(){
-  let k = localStorage.getItem('gemini_key');
-  if(!k){ k = prompt("Gemini anahtarını yapıştır abi:"); if(k) localStorage.setItem('gemini_key', k); }
-  return k;
+function kaydetKey(){
+  var k=document.getElementById('keyInput').value.trim();
+  if(!k){ alert("Anahtarı yapıştırmadın abi"); return; }
+  localStorage.setItem('gemini_key', k);
+  document.getElementById('keyDurum').innerText="✔️ Anahtar kaydedildi abi, artık yazabilirsin.";
+  document.getElementById('keyInput').value='';
 }
 function balon(t, ben){
   var d=document.createElement('div'); d.textContent=t; d.className= ben ? 'ben' : 'o';
@@ -36,26 +45,28 @@ function balon(t, ben){
   window.scrollTo(0, document.body.scrollHeight);
 }
 async function cevapYazili(soru){
+  var KEY=localStorage.getItem('gemini_key');
+  if(!KEY){ document.getElementById('cevap').innerText="Abi önce yukarıya anahtarı yapıştırıp Kaydet'e bas."; return; }
   document.getElementById('cevap').innerText="Düşünüyorum abi...";
-  const KEY=getKey();
-  if(!KEY){ document.getElementById('cevap').innerText="Anahtar lazım abi"; return; }
   try{
     const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Samimi abi diye hitap eden, kısa Türkçe konuş. Soru: "+soru}]}]})});
     const data=await res.json();
+    if(data.error){ document.getElementById('cevap').innerText="Hata: "+data.error.message; balon("Hata: "+data.error.message,false); return; }
     const cevap=data.candidates[0].content.parts[0].text;
     document.getElementById('cevap').innerText=cevap;
     balon(cevap,false);
-  }catch(e){ document.getElementById('cevap').innerText="İnternet hatası abi"; }
+  }catch(e){ document.getElementById('cevap').innerText="İnternet hatası abi: "+e.message; }
 }
 function sendText(){
   var i=document.getElementById('textInput');
   var t=i.value.trim();
-  if(!t){ alert("Önce bir şey yaz abi"); return; }
+  if(!t) return;
   balon(t,true);
   i.value='';
   cevapYazili(t);
 }
 document.getElementById('textInput').addEventListener('keydown', function(e){ if(e.key==='Enter') sendText(); });
+if(localStorage.getItem('gemini_key')){ document.getElementById('keyDurum').innerText="✔️ Anahtar zaten kayıtlı, üstüne yenisini yazıp Kaydet'e basabilirsin."; }
 </script>
 </body>
 </html>
