@@ -15,6 +15,22 @@
 <button onclick="fotoOku()">📷 Fotoğraf At</button>
 <button onclick="pdfYap()">📄 PDF Yap</button>
 <input type="file" id="fotoInput" accept="image/*" hidden>
-<script src="app.js"></script>
+<script src="app.js"></script><div style="position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:10px;display:flex;gap:8px;">
+<input id="textInput" type="text" placeholder="Mesaj yaz..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ddd;font-size:16px">
+<button onclick="sendText()" style="padding:12px 18px;border:none;border-radius:50%;background:#25D366;color:white;font-size:18px;">➤</button>
+</div>
+<script>
+function sendText(){
+var i=document.getElementById('textInput');
+var t=i.value.trim();
+if(!t) return;
+var d=document.createElement('div');
+d.textContent=t;
+d.style.cssText="background:#dcf8c6;padding:10px 14px;border-radius:15px;margin:8px;margin-left:auto;max-width:80%;width:fit-content;";
+document.body.appendChild(d);
+i.value='';
+if(window.sendMessage) window.sendMessage(t);
+}
+</script>
 </body>
 </html>
