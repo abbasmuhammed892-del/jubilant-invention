@@ -24,48 +24,4 @@ button{width:100%;padding:16px;border:none;border-radius:10px;background:#25D366
 <h1>💚 Hemedoo Asistan</h1>
 <div class="kutu">
 <b>1. OPENROUTER ANAHTAR:</b><br><br>
-<input id="keyInput" type="text" placeholder="sk-or-... anahtarını buraya yapıştır">
-<p id="keyDurum" style="font-size:14px;color:green;"></p>
-</div>
-<div class="kutu">
-<b>2. MESAJ:</b><br><br>
-<textarea id="textInput" rows="2" placeholder="Buraya tıkla ve yaz..."></textarea>
-<br><br>
-<button type="button" onclick="sendText()">➤ GÖNDER</button>
-</div>
-<div id="chat"></div>
-<p id="cevap"></p>
-<p id="hata"></p>
-</div>
-<script>
-function balon(t, ben){
-  var d=document.createElement('div'); d.textContent=t; d.className= ben ? 'ben' : 'o';
-  document.getElementById('chat').appendChild(d);
-}
-async function cevapYazili(soru){
-  var KEY=localStorage.getItem('or_key');
-  if(!KEY){ document.getElementById('cevap').innerText="Abi önce anahtarı yapıştır."; return; }
-  document.getElementById('cevap').innerText="Düşünüyorum abi...";
-  document.getElementById('hata').innerText="";
-  try{
-    const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},body:JSON.stringify({model:"meta-llama/llama-3.3-70b-instruct:free",messages:[{role:"system",content:"Sen Hemedoo Asistan'sın. Samimi, abi diye hitap eden, kısa Türkçe konuş."},{role:"user",content:soru}]})});
-    const data=await res.json();
-    if(data.error){ document.getElementById('cevap').innerText="Hata abi."; document.getElementById('hata').innerText=data.error.message; return; }
-    var cevap=data.choices[0].message.content;
-    document.getElementById('cevap').innerText=cevap;
-    balon(cevap,false);
-  }catch(e){ document.getElementById('cevap').innerText="İnternet hatası abi."; }
-}
-function sendText(){
-  var k=document.getElementById('keyInput').value.trim();
-  if(k){ localStorage.setItem('or_key', k); document.getElementById('keyDurum').innerText="✔️ Anahtar kaydedildi."; }
-  var i=document.getElementById('textInput');
-  var t=i.value.trim();
-  if(!t){ alert("Abi önce mesaj yaz"); return; }
-  balon(t,true);
-  i.value='';
-  cevapYazili(t);
-}
-</script>
-</body>
-</html>
+<input id="keyInput" type="text" placeholder="sk-or-... anahtarını buraya yapıştır
