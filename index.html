@@ -11,57 +11,20 @@ h1{text-align:center;color:#075E54}
 #chat div{padding:10px 14px;border-radius:15px;margin:8px;max-width:85%;width:fit-content;word-break:break-word}
 .ben{background:#dcf8c6;margin-left:auto}
 .o{background:#fff}
-button{padding:12px 18px;border:none;border-radius:10px;background:#075E54;color:#fff;font-size:16px}
-input{padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+button{padding:12px 18px;border:none;border-radius:10px;background:#fff;color:#000;font-size:16px;width:100%}
+input{padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
 <div class="container">
 <h1>💚 Hemedoo Asistan</h1>
+
 <div style="background:#fff;padding:12px;border-radius:10px;">
-<p style="margin:0 0 8px 0;font-size:13px;"><b>1. Anahtarı buraya yapıştır:</b></p>
-<input id="keyInput" type="text" placeholder="Gemini anahtarını buraya yapıştır" style="width:100%;box-sizing:border-box;">
-<p id="keyDurum" style="font-size:13px;color:green;">Kaydet'e basmana gerek yok.</p>
+<b>1. Anahtar:</b><br><br>
+<input id="keyInput" type="text" placeholder="Anahtarı buraya yapıştır">
+<p id="keyDurum" style="font-size:13px;color:green;"></p>
 </div>
 
 <div style="background:#fff;padding:12px;border-radius:10px;margin-top:12px;">
-<p style="margin:0 0 8px 0;font-size:13px;"><b>2. Buraya yaz:</b></p>
-<input id="textInput" type="text" placeholder="Mesaj yaz... örn: selam" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
-<button type="button" onclick="sendText()" style="width:100%;background:#25D366;">➤ GÖNDER</button>
-</div>
-
-<div id="chat" style="margin-top:12px;"></div>
-<p id="cevap" style="font-size:17px;font-weight:bold;"></p>
-</div>
-<script>
-function balon(t, ben){
-  var d=document.createElement('div'); d.textContent=t; d.className= ben ? 'ben' : 'o';
-  document.getElementById('chat').appendChild(d);
-}
-async function cevapYazili(soru){
-  var KEY=localStorage.getItem('gemini_key');
-  if(!KEY){ document.getElementById('cevap').innerText="Abi önce yukarıya anahtarı yapıştır."; return; }
-  document.getElementById('cevap').innerText="Düşünüyorum abi...";
-  try{
-    const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Samimi abi diye hitap eden, kısa Türkçe konuş. Soru: "+soru}]}]})});
-    const data=await res.json();
-    if(data.error){ document.getElementById('cevap').innerText="Hata: "+data.error.message; balon("Hata: "+data.error.message,false); return; }
-    const cevap=data.candidates[0].content.parts[0].text;
-    document.getElementById('cevap').innerText=cevap;
-    balon(cevap,false);
-  }catch(e){ document.getElementById('cevap').innerText="İnternet hatası abi: "+e.message; }
-}
-function sendText(){
-  var k=document.getElementById('keyInput').value.trim();
-  if(k){ localStorage.setItem('gemini_key', k); document.getElementById('keyDurum').innerText="✔️ Anahtar otomatik kaydedildi."; }
-  var i=document.getElementById('textInput');
-  var t=i.value.trim();
-  if(!t) return;
-  balon(t,true);
-  i.value='';
-  cevapYazili(t);
-}
-document.getElementById('textInput').addEventListener('keydown', function(e){ if(e.key==='Enter') sendText(); });
-</script>
-</body>
-</html>
+<b>2. Mesaj:</b><br><br>
+<input id="textInput" type="text" placeholder="Buraya
