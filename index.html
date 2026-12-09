@@ -40,7 +40,11 @@ d.style.cssText="background:#dcf8c6;padding:10px 14px;border-radius:15px;margin:
 document.body.appendChild(d);
 i.value='';
 document.getElementById('soru').innerText = 'Sen: ' + t;
-cevapVer(t);
+async function cevapYazili(soru){
+  document.getElementById('cevap').innerText = "Düşünüyorum abi...";
+  const cevap = await geminiSor(soru);
+  document.getElementById('cevap').innerText = cevap;
+}
 }
 </script>
 </body>
