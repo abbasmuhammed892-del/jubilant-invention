@@ -1,0 +1,15 @@
+{
+  "name": "Hemedoo Asistan",
+  "short_name": "Hemedoo",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#075E54",
+  "theme_color": "#075E54",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1946/1946429.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
