@@ -23,8 +23,8 @@ button{width:100%;padding:16px;border:none;border-radius:10px;background:#25D366
 <div class="container">
 <h1>💚 Hemedoo Asistan</h1>
 <div class="kutu">
-<b>1. GROQ ANAHTAR:</b><br><br>
-<input id="keyInput" type="text" placeholder="Groq anahtarını buraya yapıştır">
+<b>1. OPENROUTER ANAHTAR:</b><br><br>
+<input id="keyInput" type="text" placeholder="sk-or-... anahtarını buraya yapıştır">
 <p id="keyDurum" style="font-size:14px;color:green;"></p>
 </div>
 <div class="kutu">
@@ -43,12 +43,12 @@ function balon(t, ben){
   document.getElementById('chat').appendChild(d);
 }
 async function cevapYazili(soru){
-  var KEY=localStorage.getItem('groq_key');
-  if(!KEY){ document.getElementById('cevap').innerText="Abi önce Groq anahtarını yapıştır."; return; }
+  var KEY=localStorage.getItem('or_key');
+  if(!KEY){ document.getElementById('cevap').innerText="Abi önce anahtarı yapıştır."; return; }
   document.getElementById('cevap').innerText="Düşünüyorum abi...";
   document.getElementById('hata').innerText="";
   try{
-    const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"system",content:"Sen Hemedoo Asistan'sın. Samimi, abi diye hitap eden, kısa Türkçe konuş."},{role:"user",content:soru}],temperature:0.7})});
+    const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},body:JSON.stringify({model:"meta-llama/llama-3.3-70b-instruct:free",messages:[{role:"system",content:"Sen Hemedoo Asistan'sın. Samimi, abi diye hitap eden, kısa Türkçe konuş."},{role:"user",content:soru}]})});
     const data=await res.json();
     if(data.error){ document.getElementById('cevap').innerText="Hata abi."; document.getElementById('hata').innerText=data.error.message; return; }
     var cevap=data.choices[0].message.content;
@@ -58,7 +58,7 @@ async function cevapYazili(soru){
 }
 function sendText(){
   var k=document.getElementById('keyInput').value.trim();
-  if(k){ localStorage.setItem('groq_key', k); document.getElementById('keyDurum').innerText="✔️ Anahtar kaydedildi."; }
+  if(k){ localStorage.setItem('or_key', k); document.getElementById('keyDurum').innerText="✔️ Anahtar kaydedildi."; }
   var i=document.getElementById('textInput');
   var t=i.value.trim();
   if(!t){ alert("Abi önce mesaj yaz"); return; }
