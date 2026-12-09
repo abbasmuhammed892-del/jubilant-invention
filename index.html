@@ -4,21 +4,21 @@
 <style>body{font-family:Arial;background:#ece5dd;padding:15px}div{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}input,textarea{width:100%;padding:14px;font-size:18px;border:2px solid #ddd;border-radius:10px}button{width:100%;padding:16px;background:#25D366;color:#fff;font-size:19px;border:none;border-radius:10px}#cevap{font-size:16px;font-weight:bold;white-space:pre-wrap}</style>
 </head><body>
 <h1>💚 Hemedoo Asistan</h1>
-<div><b>1. ANAHTAR:</b><br><br><input id="keyInput" placeholder="sk-or-... buraya yapıştır"><p id="keyDurum" style="color:green"></p></div>
+<div><b>1. GEMINI ANAHTAR:</b><br><br><input id="keyInput" placeholder="AIza... buraya yapıştır"><p id="keyDurum" style="color:green"></p></div>
 <div><b>2. MESAJ:</b><br><br><textarea id="textInput" rows="2" placeholder="Buraya yaz..."></textarea><br><br><button onclick="sendText()">➤ GÖNDER</button></div>
 <div id="chat"></div><p id="cevap"></p>
 <script>
 async function sendText(){
 var k=document.getElementById('keyInput').value.trim();
-if(k){localStorage.setItem('or_key',k);document.getElementById('keyDurum').innerText="✔️ Kaydedildi"}
+if(k){localStorage.setItem('gem_key',k);document.getElementById('keyDurum').innerText="✔️ Kaydedildi"}
 var t=document.getElementById('textInput').value.trim();
 if(!t){alert("Abi mesaj yaz");return}
 document.getElementById('cevap').innerText="Düşünüyorum abi...";
 try{
-const r=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem('or_key')},body:JSON.stringify({model:"z-ai/glm-4.5-air:free",messages:[{role:"user",content:t}]})});
+const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+localStorage.getItem('gem_key'),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:t}]}]})});
 const d=await r.json();
 if(d.error){document.getElementById('cevap').innerText="HATA: "+d.error.message;return}
-document.getElementById('cevap').innerText=d.choices[0].message.content;
+document.getElementById('cevap').innerText=d.candidates[0].content.parts[0].text;
 }catch(e){document.getElementById('cevap').innerText="HATA: "+e.message}
 }
 </script></body></html>
